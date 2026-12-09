@@ -33,7 +33,7 @@ EOT
         can(regex("[0-9a-z]{4,7}", v.configuration_profile_id))
       )
     ])
-    error_message = ""
+    error_message = "must match [0-9a-z]{4,7}"
   }
   validation {
     condition = alltrue([
@@ -49,7 +49,7 @@ EOT
         can(regex("(^[0-9a-z]{4,7}$|^AppConfig\\.[0-9A-Za-z]{9,40}$)", v.deployment_strategy_id))
       )
     ])
-    error_message = ""
+    error_message = "must match (^[0-9a-z]{4,7}$|^AppConfig\\.[0-9A-Za-z]{9,40}$)"
   }
   validation {
     condition = alltrue([
@@ -57,7 +57,7 @@ EOT
         can(regex("[0-9a-z]{4,7}", v.environment_id))
       )
     ])
-    error_message = ""
+    error_message = "must match [0-9a-z]{4,7}"
   }
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
